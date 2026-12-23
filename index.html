@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AII DESK // 24h Fixed-Fee Automation — Aswin V</title>
+<meta name="description" content="Fixed-fee ₹1,500–₹4,000 automation scripts & fixes delivered in 24h via UPI. Zero calls, async written only. Built by Aswin V (CMA CGM 4.0→0.5 FTE)." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#07080c; --surf:#0e1118; --ink:#f2ede4; --muted:#9aa2b4; --line:rgba(242,237,228,.12); --red:#ff5430; --amber:#f5b651; --cyan:#57c7ff; --ok:#4ad295; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Mono",ui-monospace,monospace; -webkit-font-smoothing:antialiased; }
+  a { color:var(--cyan); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .topbar { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:16px clamp(18px,4vw,56px); background:rgba(7,8,12,.95); border-bottom:1px solid var(--line); }
+  .brand { font-family:"Unbounded",sans-serif; font-weight:800; font-size:13px; letter-spacing:.14em; display:flex; align-items:center; gap:10px; }
+  .aswin { color:var(--red); animation:beat 1.7s ease-in-out infinite; display:inline-block; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--red); animation:pulse 1.7s ease-in-out infinite; }
+  @keyframes beat { 0%,100%{opacity:1;transform:scale(1)} 16%{transform:scale(1.06)} 30%{opacity:.85;transform:scale(1)} }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.75)} }
+  .nav { display:flex; gap:18px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  .nav a { color:var(--muted); } .nav a:hover { color:var(--ink); text-decoration:none; }
+  main { max-width:1120px; margin:0 auto; padding:0 clamp(18px,4vw,56px) 96px; }
+  .hero { padding:68px 0 44px; border-bottom:1px solid var(--line); }
+  .eyebrow { color:var(--amber); font-size:11px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:14px; }
+  h1 { font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:500; font-size:clamp(42px,6.5vw,74px); line-height:.98; margin:0 0 20px; }
+  .lead { max-width:720px; color:var(--muted); font-size:13px; line-height:1.75; margin:0; }
+  .proof-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); border-bottom:1px solid var(--line); }
+  .stat { padding:24px 18px; border-right:1px solid var(--line); }
+  .stat:first-child { padding-left:0; } .stat:last-child { border-right:none; }
+  .sv { font-family:"Unbounded",sans-serif; font-weight:800; font-size:24px; }
+  .sv.red{color:var(--red)} .sv.cyan{color:var(--cyan)} .sv.amber{color:var(--amber)} .sv.ok{color:var(--ok)}
+  .sl { font-size:11px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:.08em; }
+  section { padding:52px 0; border-bottom:1px solid var(--line); }
+  h2 { font-family:"Unbounded",sans-serif; font-size:15px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 8px; }
+  .sub { color:var(--muted); font-size:12px; margin:0 0 26px; line-height:1.7; max-width:720px; }
+  .offers { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:28px; }
+  .offer { padding:24px 0; border-top:2px solid var(--line); cursor:pointer; transition:border-color .2s; }
+  .offer.active, .offer:hover { border-top-color:var(--red); }
+  .o-price { font-family:"Unbounded",sans-serif; font-size:26px; font-weight:800; color:var(--ink); margin:8px 0 4px; }
+  .o-time { font-size:11px; color:var(--amber); text-transform:uppercase; letter-spacing:.1em; }
+  .o-title { font-size:14px; font-weight:600; margin:12px 0 8px; }
+  .o-desc { font-size:12px; color:var(--muted); line-height:1.65; margin:0 0 14px; }
+  .btn { background:transparent; color:var(--ink); border:1px solid var(--ink); padding:10px 16px; font-family:inherit; font-size:11px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; display:inline-block; }
+  .btn:hover { background:var(--ink); color:var(--bg); text-decoration:none; }
+  .btn.red { border-color:var(--red); color:var(--red); }
+  .btn.red:hover { background:var(--red); color:var(--bg); }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start; }
+  @media(max-width:820px){ .form-grid{grid-template-columns:1fr} .stat{border-right:none;border-bottom:1px solid var(--line);padding-left:0} }
+  .fld { margin-bottom:16px; }
+  .fld label { display:block; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; }
+  input, select, textarea { width:100%; background:var(--surf); color:var(--ink); border:1px solid var(--line); padding:11px 12px; font-family:inherit; font-size:12px; }
+  textarea { min-height:110px; resize:vertical; }
+  .ticket-box { background:var(--surf); border-top:2px solid var(--red); padding:24px; }
+  .mono-pre { background:#05060a; border:1px solid var(--line); padding:14px; font-size:11px; line-height:1.55; white-space:pre-wrap; word-break:break-word; color:var(--ink); margin:12px 0 16px; max-height:260px; overflow:auto; }
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:22px; }
+  .step { border-left:2px solid var(--line); padding-left:14px; }
+  .step b { color:var(--amber); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  .step p { font-size:12px; color:var(--muted); line-height:1.65; margin:6px 0 0; }
+  footer { padding-top:28px; font-size:11px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><span>AII DESK // <span class="aswin">ASWIN</span> V</span></div>
+  <nav class="nav">
+    <a href="#offers">Fixed Offers</a>
+    <a href="#order">Submit Task</a>
+    <a href="#how">How It Works</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">Chennai, India · Direct UPI · Zero Calls · Async Written Delivery</div>
+    <h1>Send one messy file.<br>Get a working script back in 24 hours.</h1>
+    <p class="lead">
+      Aii-box workers build, verify, and test your automation against your redacted sample first — reviewed by Aswin before delivery. You pay <strong>₹0 until you see a working sample output</strong>, then direct UPI on delivery.
+    </p>
+  </div>
+
+  <div class="proof-strip">
+    <div class="stat"><div class="sv red">4.0 → 0.5</div><div class="sl">FTE Cut (-87.5%) · CMA CGM</div></div>
+    <div class="stat"><div class="sv cyan">24 Hours</div><div class="sl">Typical Async Turnaround</div></div>
+    <div class="stat"><div class="sv amber">₹1,500+</div><div class="sl">Fixed UPI Pricing · No Retainer</div></div>
+    <div class="stat"><div class="sv ok">0 Calls</div><div class="sl">Written / Email / WhatsApp Only</div></div>
+  </div>
+
+  <section id="offers">
+    <h2>01 // Fixed-Fee Offers</h2>
+    <p class="sub">Click any offer to pre-fill your task ticket below. Prices are fixed for single-workflow scope; final exact quote confirmed in writing before work starts.</p>
+    <div class="offers">
+      <div class="offer active" data-sku="invoice_to_csv" data-price="₹2,500 – ₹8,000" onclick="pickOffer(this)">
+        <div class="o-time">2 – 4 h build · 24h delivery</div>
+        <div class="o-price">₹2,500<span style="font-size:13px;color:var(--muted);font-weight:400"> intro</span></div>
+        <div class="o-title">PDF / Invoice / Statement → Clean Excel / Tally CSV</div>
+        <p class="o-desc">Eliminate manual bill typing for CA offices, freight/CHA brokers, clinics, and distributors. Outputs clean validated columns + reconciliation flags.</p>
+        <button class="btn red" type="button">Select Offer</button>
+      </div>
+      <div class="offer" data-sku="script_fix" data-price="₹1,500 – ₹4,500" onclick="pickOffer(this)">
+        <div class="o-time">1 – 3 h build · Same day</div>
+        <div class="o-price">₹1,500<span style="font-size:13px;color:var(--muted);font-weight:400"> fixed</span></div>
+        <div class="o-title">Broken Excel / Sheets / n8n / Power Automate / Python Fix</div>
+        <p class="o-desc">Daily report macro crashed? Webhook/API throwing 401/500? Apps Script timing out? Fixed, tested, and documented with a 1-page runbook.</p>
+        <button class="btn" type="button">Select Offer</button>
+      </div>
+      <div class="offer" data-sku="monitor_bot" data-price="₹4,000 – ₹10,000" onclick="pickOffer(this)">
+        <div class="o-time">3 – 6 h build · 24–48h delivery</div>
+        <div class="o-price">₹4,000<span style="font-size:13px;color:var(--muted);font-weight:400"> starter</span></div>
+        <div class="o-title">Price / Lead / Stock Monitor + CSV &amp; Alert</div>
+        <p class="o-desc">Automated tracker for Amazon/Flipkart sellers, D2C brands, and dealers. Exports clean CSV + email/Telegram alert on threshold changes.</p>
+        <button class="btn" type="button">Select Offer</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <h2>02 // Create Your Task Ticket (Zero Calls)</h2>
+    <p class="sub">Do <strong>not</strong> paste passwords, OTPs, or private bank logins. Describe the input/output using dummy or redacted columns. Generates a structured ticket ready for the Aii-box queue + direct email handoff.</p>
+    <div class="form-grid">
+      <form id="ticket-form" onsubmit="generateTicket(event)">
+        <div class="fld">
+          <label>Selected Offer</label>
+          <select id="sku">
+            <option value="invoice_to_csv">A. PDF / Invoice / Statement → Excel / Tally CSV (₹2,500 intro)</option>
+            <option value="script_fix">B. Broken Excel / Sheets / n8n / Python Fix (₹1,500 fixed)</option>
+            <option value="monitor_bot">C. Price / Lead / Stock Monitor + Alert (₹4,000 starter)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Your Name / Company</label>
+          <input id="client" type="text" required placeholder="e.g. Vignesh — Sri Murugan Logistics" />
+        </div>
+        <div class="fld">
+          <label>Email or WhatsApp (for written reply)</label>
+          <input id="contact" type="text" required placeholder="e.g. name@company.com or +91 98xxxxxxxx" />
+        </div>
+        <div class="fld">
+          <label>Input → Desired Output (Redacted / No Passwords)</label>
+          <textarea id="scope" required placeholder="e.g. 40 freight PDF invoices/week → 1 Excel sheet with Date, Invoice No, GSTIN, Taxable, CGST, SGST, Total. Currently typed manually."></textarea>
+        </div>
+        <button class="btn red" type="submit">Generate Ticket &amp; Prepare Handoff</button>
+      </form>
+
+      <div class="ticket-box">
+        <div style="font-size:11px;color:var(--amber);letter-spacing:.12em;text-transform:uppercase;">Aii-Box Job Ticket Preview</div>
+        <div id="ticket-status" style="font-size:12px;color:var(--muted);margin-top:6px;">Fill the form to generate a unique ticket ID + ready-to-send email/message.</div>
+        <pre class="mono-pre" id="ticket-json">{ "status": "waiting_for_input" }</pre>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a id="mailto-btn" class="btn red" href="mailto:theopp.tunist@gmail.com?subject=Aii%20Desk%20Task" style="pointer-events:none;opacity:.45;">Send via Email</a>
+          <button id="copy-btn" class="btn" type="button" onclick="copyTicket()" disabled>Copy Ticket JSON</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>03 // How Aii-Box Fulfillment Works</h2>
+    <div class="flow">
+      <div class="step"><b>Step 01 · Ticket</b><p>You submit a redacted description or dummy row. Zero calls, zero commitment, zero passwords ever requested.</p></div>
+      <div class="step"><b>Step 02 · Aii-Box Build</b><p>Our worker node builds the script, runs deterministic schema &amp; unit checks, and tests it against your dummy format.</p></div>
+      <div class="step"><b>Step 03 · Proof First</b><p>Aswin reviews the output and emails you a 3-row working proof or screen capture before asking for final payment.</p></div>
+      <div class="step"><b>Step 04 · UPI &amp; Handover</b><p>Pay fixed fee via direct UPI (50% after sample, 50% on demo proof). Receive full working script + 1-page setup guide + 1 free revision.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>AII DESK // Aswin V (@opptunist) · Chennai, India · <a href="https://opptunist.github.io/opptunist/">Portfolio</a></span>
+    <span>Direct email: <a href="mailto:theopp.tunist@gmail.com">theopp.tunist@gmail.com</a> · Async written only</span>
+  </footer>
+</main>
+
+<script>
+const PRICE_MAP = {
+  invoice_to_csv: "₹2,500 intro (₹2,500–₹8,000 scope)",
+  script_fix: "₹1,500 fixed (₹1,500–₹4,500 scope)",
+  monitor_bot: "₹4,000 starter (₹4,000–₹10,000 scope)",
+};
+let LAST_TICKET = "";
+
+function pickOffer(el) {
+  document.querySelectorAll(".offer").forEach(o => o.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("sku").value = el.dataset.sku;
+  document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+}
+
+function generateTicket(e) {
+  e.preventDefault();
+  const sku = document.getElementById("sku").value;
+  const client = document.getElementById("client").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+  const scope = document.getElementById("scope").value.trim();
+
+  // Client-side safety refusal (mirrors backend fail-closed gate)
+  if (/\b(otp|cvv|card number|netbanking password|upi pin|bank password)\b/i.test(scope)) {
+    document.getElementById("ticket-status").innerHTML = "<span style='color:var(--red)'>BLOCKED: Never include passwords, OTPs, CVVs, or UPI PINs. Remove sensitive data and resubmit.</span>";
+    return;
+  }
+
+  const id = "AII-" + Date.now().toString(36).toUpperCase().slice(-6);
+  const payload = {
+    ticket_id: id,
+    created_at: new Date().toISOString(),
+    sku,
+    indicative_price: PRICE_MAP[sku],
+    client,
+    contact,
+    scope,
+    payment_mode: "direct_upi_after_sample",
+    status: "queued_for_aii_box",
+  };
+  LAST_TICKET = JSON.stringify(payload, null, 2);
+  document.getElementById("ticket-json").textContent = LAST_TICKET;
+  document.getElementById("ticket-status").innerHTML = `<span style="color:var(--ok)">Ticket ${id} ready.</span> Send it below (attach 1 redacted dummy sample if available).`;
+
+  const mail = document.getElementById("mailto-btn");
+  const subj = encodeURIComponent(`[Aii Desk ${id}] ${sku} — ${client}`);
+  const body = encodeURIComponent(
+    `Hi Aswin,\n\nNew fixed-fee automation ticket (async written only):\n\n${LAST_TICKET}\n\nNote: I will attach a redacted/dummy sample file (no passwords/OTPs).`
+  );
+  mail.href = `mailto:theopp.tunist@gmail.com?subject=${subj}&body=${body}`;
+  mail.style.pointerEvents = "auto";
+  mail.style.opacity = "1";
+  document.getElementById("copy-btn").disabled = false;
+}
+
+function copyTicket() {
+  if (!LAST_TICKET) return;
+  navigator.clipboard.writeText(LAST_TICKET).then(() => {
+    document.getElementById("copy-btn").textContent = "Copied!";
+    setTimeout(() => document.getElementById("copy-btn").textContent = "Copy Ticket JSON", 1500);
+  });
+}
+</script>
+</body>
+</html>
