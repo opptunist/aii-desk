@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>TallyBridge — invoices to Tally XML, validated</title>
+<meta name="description" content="Convert PDF/Excel invoices into Tally-importable XML with a row-by-row rejection report. Fixed price, async, no calls."/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#07080c;--surf:#0e1118;--ink:#f2ede4;--muted:#9aa2b4;--line:rgba(242,237,228,.12);--red:#ff5430;--amber:#f5b651;--ok:#4ad295}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Mono",monospace;line-height:1.65}
+a{color:#57c7ff;text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;justify-content:space-between;padding:16px clamp(18px,4vw,56px);border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,8,12,.95)}
+.brand{font-family:Unbounded,sans-serif;font-weight:800;font-size:13px;letter-spacing:.14em}
+.brand span{color:var(--red)}
+main{max-width:980px;margin:0 auto;padding:0 clamp(18px,4vw,56px) 96px}
+.hero{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--amber);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+h1{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(38px,5.5vw,64px);line-height:1.02;margin:0 0 16px}
+p.lead{color:var(--muted);font-size:13px;max-width:680px}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-family:Unbounded,sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);color:var(--muted)}
+th{color:var(--ink);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+pre{background:#05060a;border:1px solid var(--line);padding:14px;font-size:11.5px;overflow:auto;white-space:pre-wrap}
+.btn{display:inline-block;border:1px solid var(--red);color:var(--red);padding:11px 18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:8px 8px 0 0}
+.btn:hover{background:var(--red);color:var(--bg);text-decoration:none}
+.note{border-left:2px solid var(--amber);padding-left:12px;color:var(--amber);font-size:11.5px;margin-top:18px}
+footer{padding-top:24px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style></head><body>
+<header><div class="brand">TALLYBRIDGE // <span>ASWIN</span> V</div><div style="font-size:11px;color:var(--muted)">Chennai · fixed fee · async</div></header>
+<main>
+<div class="hero">
+<div class="eyebrow">PDF / Excel → Tally XML · validated · no calls</div>
+<h1>Your invoices are in PDFs.<br>Tally wants XML.</h1>
+<p class="lead">TallyBridge turns invoice PDFs, bank statements and Excel sheets into a Tally import file — and tells you, row by row, which ones it refused and why. It never imports something it could not verify.</p>
+</div>
+<section>
+<h2>01 // What you get</h2>
+<table>
+<tr><th>Output</th><th>What it is</th></tr>
+<tr><td>tally.xml</td><td>A Tally import envelope for every clean row</td></tr>
+<tr><td>rejected.csv</td><td>Every refused row with the exact reason (bad date, unparsable amount, empty party)</td></tr>
+<tr><td>one-page guide</td><td>How to import and what to check first</td></tr>
+</table>
+<p class="note">The rejection report is the product. Any tool can produce an XML file; only a trustworthy one tells you what it excluded.</p>
+</section>
+<section>
+<h2>02 // Handled formats</h2>
+<pre>Dates:   01-12-2026 · 01/12/26 · 2026-12-01 · 5 Dec 2026 · Excel serial
+Amounts: 12,500.00 · Rs 4,250.50 · (1,200) for negatives · 12500 Dr
+GSTIN:   validated; malformed values are flagged, not silently accepted
+Columns: voucher_date, voucher_number, party, amount, gstin, narration</pre>
+</section>
+<section>
+<h2>03 // Price</h2>
+<table>
+<tr><th>Edition</th><th>Price</th><th>Includes</th></tr>
+<tr><td>Personal</td><td>Rs 2,999</td><td>CLI + 1 year of updates, single office</td></tr>
+<tr><td>Office</td><td>Rs 6,999</td><td>3 machines + priority email support</td></tr>
+<tr><td>International</td><td>$49 USD</td><td>CLI + updates</td></tr>
+<tr><td>Done for you</td><td>Rs 2,500 / batch</td><td>You send the PDFs, I return the XML + report (async, 24-48h)</td></tr>
+</table>
+<p><a class="btn" href="mailto:theopp.tunist@gmail.com?subject=TallyBridge%20licence">Buy a licence</a>
+<a class="btn" href="mailto:theopp.tunist@gmail.com?subject=TallyBridge%20batch%20job">Send a batch</a>
+<a class="btn" href="https://opptunist.github.io/aii-desk/">Other desk offers</a></p>
+</section>
+<section>
+<h2>04 // Honest status</h2>
+<p class="lead">Built and tested against synthetic invoices. Before you pay: send 3 of your own PDFs and I will return the XML and the rejection report for those rows — if the output is wrong, you owe nothing. Tally's import format varies by version, so the first real import is validated together.</p>
+</section>
+<footer><span>Aswin V (@opptunist) · Chennai, India · async written only</span><span>theopp.tunist@gmail.com</span></footer>
+</main></body></html>
